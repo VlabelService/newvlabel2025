@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ url_for('index') }}">
+                    <i class="fas fa-home me-1"></i>
+                    Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11 col-xl-10">
+                <!-- Privacy Policy Card -->
+                <div class="main-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="card-title mb-0">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                {% if lang == 'it' %}Privacy Policy e Termini di Servizio
+                                {% elif lang == 'en' %}Privacy Policy and Terms of Service
+                                {% elif lang == 'fr' %}Politique de Confidentialité et Conditions d'Utilisation
+                                {% else %}Política de Privacidad y Términos de Servicio{% endif %}
+                            </h1>
+                            <p class="card-subtitle mb-0">
+                                {% if lang == 'it' %}La tua privacy è la nostra priorità
+                                {% elif lang == 'en' %}Your privacy is our priority
+                                {% elif lang == 'fr' %}Votre confidentialité est notre priorité
+                                {% else %}Tu privacidad es nuestra prioridad{% endif %}
+                            </p>
+                        </div>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            {% if lang == 'it' %}Dashboard
+                            {% elif lang == 'en' %}Dashboard
+                            {% elif lang == 'fr' %}Tableau de bord
+                            {% else %}Panel{% endif %}
+                        </a>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Privacy Policy -->
+                        <div class="privacy-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-user-shield me-2"></i>
+                                {% if lang == 'it' %}Informativa sulla Privacy
+                                {% elif lang == 'en' %}Privacy Information
+                                {% elif lang == 'fr' %}Informations sur la Confidentialité
+                                {% else %}Información de Privacidad{% endif %}
+                            </h3>
+                            
+                            <div class="privacy-content">
+                                <h4>
+                                    {% if lang == 'it' %}Raccolta e Utilizzo dei Dati
+                                    {% elif lang == 'en' %}Data Collection and Usage
+                                    {% elif lang == 'fr' %}Collecte et Utilisation des Données
+                                    {% else %}Recopilación y Uso de Datos{% endif %}
+                                </h4>
+                                <ul>
+                                    <li><strong>
+                                        {% if lang == 'it' %}Dati Gmail:{% elif lang == 'en' %}Gmail Data:{% elif lang == 'fr' %}Données Gmail:{% else %}Datos Gmail:{% endif %}
+                                    </strong> 
+                                        {% if lang == 'it' %}Utilizziamo le tue credenziali Gmail esclusivamente per accedere alle email Vinted e scaricare le etichette di spedizione. Le credenziali vengono utilizzate solo durante la sessione attiva e non vengono mai salvate sui nostri server.
+                                        {% elif lang == 'en' %}We use your Gmail credentials exclusively to access Vinted emails and download shipping labels. Credentials are used only during the active session and are never saved on our servers.
+                                        {% elif lang == 'fr' %}Nous utilisons vos identifiants Gmail exclusivement pour accéder aux emails Vinted et télécharger les étiquettes d'expédition. Les identifiants ne sont utilisés que pendant la session active et ne sont jamais sauvegardés sur nos serveurs.
+                                        {% else %}Utilizamos tus credenciales de Gmail exclusivamente para acceder a los emails de Vinted y descargar las etiquetas de envío. Las credenciales se usan solo durante la sesión activa y nunca se guardan en nuestros servidores.{% endif %}
+                                    </li>
+                                    <li><strong>Email:</strong> 
+                                        {% if lang == 'it' %}Accediamo solo alle email di Vinted contenenti etichette di spedizione. Non leggiamo, salviamo o condividiamo altre email.
+                                        {% elif lang == 'en' %}We only access Vinted emails containing shipping labels. We don't read, save, or share other emails.
+                                        {% elif lang == 'fr' %}Nous accédons seulement aux emails Vinted contenant des étiquettes d'expédition. Nous ne lisons, sauvegardons ou partageons pas d'autres emails.
+                                        {% else %}Solo accedemos a los emails de Vinted que contienen etiquetas de envío. No leemos, guardamos o compartimos otros emails.{% endif %}
+                                    </li>
+                                    <li><strong>
+                                        {% if lang == 'it' %}Etichette:{% elif lang == 'en' %}Labels:{% elif lang == 'fr' %}Étiquettes:{% else %}Etiquetas:{% endif %}
+                                    </strong> 
+                                        {% if lang == 'it' %}Le etichette PDF vengono elaborate temporaneamente per la formattazione e immediatamente eliminate dopo il download.
+                                        {% elif lang == 'en' %}PDF labels are processed temporarily for formatting and immediately deleted after download.
+                                        {% elif lang == 'fr' %}Les étiquettes PDF sont traitées temporairement pour le formatage et immédiatement supprimées après téléchargement.
+                                        {% else %}Las etiquetas PDF se procesan temporalmente para el formateo y se eliminan inmediatamente después de la descarga.{% endif %}
+                                    </li>
+                                </ul>
+
+                                <h4>
+                                    {% if lang == 'it' %}Cosa NON Facciamo
+                                    {% elif lang == 'en' %}What We DON'T Do
+                                    {% elif lang == 'fr' %}Ce que Nous ne Faisons PAS
+                                    {% else %}Lo que NO Hacemos{% endif %}
+                                </h4>
+                                <div class="alert alert-success">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <strong>
+                                        {% if lang == 'it' %}Garanzie di Privacy:
+                                        {% elif lang == 'en' %}Privacy Guarantees:
+                                        {% elif lang == 'fr' %}Garanties de Confidentialité:
+                                        {% else %}Garantías de Privacidad:{% endif %}
+                                    </strong>
+                                    <ul class="mb-0">
+                                        <li>
+                                            {% if lang == 'it' %}Non salviamo le tue credenziali Gmail
+                                            {% elif lang == 'en' %}We don't save your Gmail credentials
+                                            {% elif lang == 'fr' %}Nous ne sauvegardons pas vos identifiants Gmail
+                                            {% else %}No guardamos tus credenciales de Gmail{% endif %}
+                                        </li>
+                                        <li>
+                                            {% if lang == 'it' %}Non conserviamo copie delle tue email
+                                            {% elif lang == 'en' %}We don't keep copies of your emails
+                                            {% elif lang == 'fr' %}Nous ne conservons pas de copies de vos emails
+                                            {% else %}No guardamos copias de tus emails{% endif %}
+                                        </li>
+                                        <li>
+                                            {% if lang == 'it' %}Non condividiamo i tuoi dati con terze parti
+                                            {% elif lang == 'en' %}We don't share your data with third parties
+                                            {% elif lang == 'fr' %}Nous ne partageons pas vos données avec des tiers
+                                            {% else %}No compartimos tus datos con terceros{% endif %}
+                                        </li>
+                                        <li>
+                                            {% if lang == 'it' %}Non utilizziamo i tuoi dati per pubblicità
+                                            {% elif lang == 'en' %}We don't use your data for advertising
+                                            {% elif lang == 'fr' %}Nous n'utilisons pas vos données pour la publicité
+                                            {% else %}No usamos tus datos para publicidad{% endif %}
+                                        </li>
+                                        <li>
+                                            {% if lang == 'it' %}Non accediamo ad altre email oltre a quelle di Vinted
+                                            {% elif lang == 'en' %}We don't access other emails besides Vinted ones
+                                            {% elif lang == 'fr' %}Nous n'accédons pas à d'autres emails que ceux de Vinted
+                                            {% else %}No accedemos a otros emails además de los de Vinted{% endif %}
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <h4>
+                                    {% if lang == 'it' %}Sicurezza
+                                    {% elif lang == 'en' %}Security
+                                    {% elif lang == 'fr' %}Sécurité
+                                    {% else %}Seguridad{% endif %}
+                                </h4>
+                                <ul>
+                                    <li>
+                                        {% if lang == 'it' %}Tutte le connessioni sono protette da crittografia HTTPS
+                                        {% elif lang == 'en' %}All connections are protected by HTTPS encryption
+                                        {% elif lang == 'fr' %}Toutes les connexions sont protégées par le cryptage HTTPS
+                                        {% else %}Todas las conexiones están protegidas por encriptación HTTPS{% endif %}
+                                    </li>
+                                    <li>
+                                        {% if lang == 'it' %}I dati vengono elaborati esclusivamente in memoria e non salvati su disco
+                                        {% elif lang == 'en' %}Data is processed exclusively in memory and not saved to disk
+                                        {% elif lang == 'fr' %}Les données sont traitées exclusivement en mémoire et non sauvegardées sur disque
+                                        {% else %}Los datos se procesan exclusivamente en memoria y no se guardan en disco{% endif %}
+                                    </li>
+                                    <li>
+                                        {% if lang == 'it' %}Le sessioni scadono automaticamente per garantire la sicurezza
+                                        {% elif lang == 'en' %}Sessions expire automatically to ensure security
+                                        {% elif lang == 'fr' %}Les sessions expirent automatiquement pour garantir la sécurité
+                                        {% else %}Las sesiones caducan automáticamente para garantizar la seguridad{% endif %}
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Terms of Service -->
+                        <div class="privacy-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-file-contract me-2"></i>
+                                {% if lang == 'it' %}Termini di Servizio
+                                {% elif lang == 'en' %}Terms of Service
+                                {% elif lang == 'fr' %}Conditions d'Utilisation
+                                {% else %}Términos de Servicio{% endif %}
+                            </h3>
+                            
+                            <div class="privacy-content">
+                                <h4>
+                                    {% if lang == 'it' %}Utilizzo del Servizio
+                                    {% elif lang == 'en' %}Service Usage
+                                    {% elif lang == 'fr' %}Utilisation du Service
+                                    {% else %}Uso del Servicio{% endif %}
+                                </h4>
+                                <ul>
+                                    <li>
+                                        {% if lang == 'it' %}VLabel è destinato esclusivamente all'elaborazione di etichette Vinted legittime
+                                        {% elif lang == 'en' %}VLabel is exclusively for processing legitimate Vinted labels
+                                        {% elif lang == 'fr' %}VLabel est exclusivement destiné au traitement d'étiquettes Vinted légitimes
+                                        {% else %}VLabel está destinado exclusivamente al procesamiento de etiquetas Vinted legítimas{% endif %}
+                                    </li>
+                                    <li>
+                                        {% if lang == 'it' %}È vietato utilizzare il servizio per scopi illegali o non autorizzati
+                                        {% elif lang == 'en' %}It's forbidden to use the service for illegal or unauthorized purposes
+                                        {% elif lang == 'fr' %}Il est interdit d'utiliser le service à des fins illégales ou non autorisées
+                                        {% else %}Está prohibido usar el servicio para fines ilegales o no autorizados{% endif %}
+                                    </li>
+                                    <li>
+                                        {% if lang == 'it' %}L'utente è responsabile della sicurezza delle proprie credenziali Gmail
+                                        {% elif lang == 'en' %}The user is responsible for the security of their Gmail credentials
+                                        {% elif lang == 'fr' %}L'utilisateur est responsable de la sécurité de ses identifiants Gmail
+                                        {% else %}El usuario es responsable de la seguridad de sus credenciales de Gmail{% endif %}
+                                    </li>
+                                </ul>
+
+                                <h4>
+                                    {% if lang == 'it' %}Limitazioni
+                                    {% elif lang == 'en' %}Limitations
+                                    {% elif lang == 'fr' %}Limitations
+                                    {% else %}Limitaciones{% endif %}
+                                </h4>
+                                <ul>
+                                    <li>
+                                        {% if lang == 'it' %}Il servizio è fornito "così com'è" senza garanzie esplicite
+                                        {% elif lang == 'en' %}The service is provided "as is" without explicit warranties
+                                        {% elif lang == 'fr' %}Le service est fourni "tel quel" sans garanties explicites
+                                        {% else %}El servicio se proporciona "tal como está" sin garantías explícitas{% endif %}
+                                    </li>
+                                    <li>
+                                        {% if lang == 'it' %}Non siamo responsabili per eventuali problemi con le etichette elaborate
+                                        {% elif lang == 'en' %}We are not responsible for any issues with processed labels
+                                        {% elif lang == 'fr' %}Nous ne sommes pas responsables des problèmes avec les étiquettes traitées
+                                        {% else %}No somos responsables de problemas con las etiquetas procesadas{% endif %}
+                                    </li>
+                                    <li>
+                                        {% if lang == 'it' %}Il servizio può essere temporaneamente non disponibile per manutenzione
+                                        {% elif lang == 'en' %}The service may be temporarily unavailable for maintenance
+                                        {% elif lang == 'fr' %}Le service peut être temporairement indisponible pour maintenance
+                                        {% else %}El servicio puede estar temporalmente no disponible por mantenimiento{% endif %}
+                                    </li>
+                                </ul>
+
+                                <h4>
+                                    {% if lang == 'it' %}Password per App Gmail
+                                    {% elif lang == 'en' %}Gmail App Password
+                                    {% elif lang == 'fr' %}Mot de Passe d'Application Gmail
+                                    {% else %}Contraseña de Aplicación Gmail{% endif %}
+                                </h4>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>
+                                        {% if lang == 'it' %}Importante:
+                                        {% elif lang == 'en' %}Important:
+                                        {% elif lang == 'fr' %}Important:
+                                        {% else %}Importante:{% endif %}
+                                    </strong> 
+                                    {% if lang == 'it' %}È necessario utilizzare una "Password per App" di Gmail, non la password principale del tuo account. Questo garantisce maggiore sicurezza e funzionalità.
+                                    {% elif lang == 'en' %}You must use a Gmail "App Password", not your main account password. This ensures greater security and functionality.
+                                    {% elif lang == 'fr' %}Vous devez utiliser un "Mot de passe d'application" Gmail, pas votre mot de passe principal. Cela garantit une meilleure sécurité et fonctionnalité.
+                                    {% else %}Debes usar una "Contraseña de Aplicación" de Gmail, no tu contraseña principal. Esto garantiza mayor seguridad y funcionalidad.{% endif %}
+                                    <br><br>
+                                    <a href="https://support.google.com/accounts/answer/185833" target="_blank" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-external-link-alt me-1"></i>
+                                        {% if lang == 'it' %}Guida Google: Come creare una Password per App
+                                        {% elif lang == 'en' %}Google Guide: How to create an App Password
+                                        {% elif lang == 'fr' %}Guide Google: Comment créer un Mot de passe d'application
+                                        {% else %}Guía Google: Cómo crear una Contraseña de Aplicación{% endif %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact -->
+                        <div class="privacy-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-envelope me-2"></i>
+                                {% if lang == 'it' %}Contatti
+                                {% elif lang == 'en' %}Contact
+                                {% elif lang == 'fr' %}Contact
+                                {% else %}Contacto{% endif %}
+                            </h3>
+                            
+                            <div class="privacy-content">
+                                <p>
+                                    {% if lang == 'it' %}Per domande su questa informativa sulla privacy o sui termini di servizio, contattaci attraverso i canali ufficiali di supporto.
+                                    {% elif lang == 'en' %}For questions about this privacy policy or terms of service, contact us through official support channels.
+                                    {% elif lang == 'fr' %}Pour des questions sur cette politique de confidentialité ou les conditions d'utilisation, contactez-nous via les canaux de support officiels.
+                                    {% else %}Para preguntas sobre esta política de privacidad o términos de servicio, contáctanos a través de los canales oficiales de soporte.{% endif %}
+                                </p>
+                                
+                                <div class="alert alert-light border">
+                                    <h6><i class="fas fa-envelope me-2"></i>
+                                        {% if lang == 'it' %}Canali di Supporto Ufficiali:
+                                        {% elif lang == 'en' %}Official Support Channels:
+                                        {% elif lang == 'fr' %}Canaux de Support Officiels:
+                                        {% else %}Canales de Soporte Oficiales:{% endif %}
+                                    </h6>
+                                    <p class="mb-0">
+                                        <strong>Email:</strong> 
+                                        <a href="mailto:vlabelservice@gmail.com" class="text-primary">vlabelservice@gmail.com</a>
+                                    </p>
+                                </div>
+                                
+                                <div class="alert alert-primary">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    <strong>
+                                        {% if lang == 'it' %}Ultimo aggiornamento:
+                                        {% elif lang == 'en' %}Last updated:
+                                        {% elif lang == 'fr' %}Dernière mise à jour:
+                                        {% else %}Última actualización:{% endif %}
+                                    </strong> 
+                                    {% if lang == 'it' %}27 Gennaio 2025
+                                    {% elif lang == 'en' %}January 27, 2025
+                                    {% elif lang == 'fr' %}27 janvier 2025
+                                    {% else %}27 de enero de 2025{% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Back Button -->
+                        <div class="text-center mt-4">
+                            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                {% if lang == 'it' %}Torna alla Home
+                                {% elif lang == 'en' %}Back to Home
+                                {% elif lang == 'fr' %}Retour à l'Accueil
+                                {% else %}Volver al Inicio{% endif %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

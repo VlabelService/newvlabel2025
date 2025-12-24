@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="landing-page">
+    <!-- Language Switcher -->
+    <div class="position-fixed" style="top: 20px; right: 20px; z-index: 1060;">
+        <div class="dropdown">
+            <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-globe me-1"></i>
+                {% if lang == 'it' %}🇮🇹 IT
+                {% elif lang == 'en' %}🇬🇧 EN
+                {% elif lang == 'fr' %}🇫🇷 FR
+                {% elif lang == 'es' %}🇪🇸 ES
+                {% endif %}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" style="z-index: 1070;">
+                <li><a class="dropdown-item" href="{{ url_for('set_language', lang='it') }}">🇮🇹 Italiano</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('set_language', lang='en') }}">🇬🇧 English</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('set_language', lang='fr') }}">🇫🇷 Français</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('set_language', lang='es') }}">🇪🇸 Español</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="row justify-content-center align-items-center min-vh-100">
+                <div class="col-lg-6 col-md-8 col-sm-10">
+                    <div class="login-card">
+                        <div class="card-header text-center">
+                            <div class="logo-container">
+                                <img src="{{ url_for('static', filename='images/vlabel_logo_transparent.png') }}?v=20250730b" alt="VLabel" class="logo-image">
+                            </div>
+                            <p class="brand-subtitle">{{ get_text('brand_subtitle', lang) }}</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            {% with messages = get_flashed_messages(with_categories=true) %}
+                                {% if messages %}
+                                    {% for category, message in messages %}
+                                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            {{ message }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            {% endwith %}
+                            
+                            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                                <button type="submit" class="btn btn-login w-100 mb-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>
+                                    {{ get_text('login_button', lang) }}
+                                </button>
+                            </form>
+                            
+                            <!-- Download Package Link (for admin) -->
+                            <div class="text-center mt-3">
+                                <a href="/static/vlabel_package.zip" class="btn btn-outline-light btn-sm" download>
+                                    <i class="fas fa-download me-1"></i>Scarica Package GitHub
+                                </a>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                    
+                    <!-- Features -->
+                    <div class="features-section">
+                        <div class="row text-center h-100">
+                            <div class="col-lg-6 col-12 d-flex mb-4">
+                                <div class="feature-item">
+                                    <div class="feature-emoji">📩</div>
+                                    <h4 class="feature-title">{{ get_text('feature1_title', lang) }}</h4>
+                                    <p class="feature-description">{{ get_text('feature1_desc', lang) }}</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-12 d-flex mb-4">
+                                <div class="feature-item">
+                                    <div class="feature-emoji">🧠</div>
+                                    <h4 class="feature-title">{{ get_text('feature2_title', lang) }}</h4>
+                                    <p class="feature-description">{{ get_text('feature2_desc', lang) }}</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-12 d-flex mb-4">
+                                <div class="feature-item">
+                                    <div class="feature-emoji">✂️</div>
+                                    <h4 class="feature-title">{{ get_text('feature3_title', lang) }}</h4>
+                                    <p class="feature-description">{{ get_text('feature3_desc', lang) }}</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-12 d-flex mb-4">
+                                <div class="feature-item">
+                                    <div class="feature-emoji">🖊️</div>
+                                    <h4 class="feature-title">{{ get_text('feature4_title', lang) }}</h4>
+                                    <p class="feature-description">{{ get_text('feature4_desc', lang) }}</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-12 d-flex mb-4">
+                                <div class="feature-item">
+                                    <div class="feature-emoji">📦</div>
+                                    <h4 class="feature-title">{{ get_text('feature5_title', lang) }}</h4>
+                                    <p class="feature-description">{{ get_text('feature5_desc', lang) }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Footer Strip -->
+    <div class="footer-strip">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-start">
+                    <div class="footer-links">
+                        <div class="privacy-link mb-1">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            <a href="{{ url_for('privacy') }}" class="privacy-link-text">
+                                {{ get_text('privacy_policy_link', lang) }}
+                            </a>
+                        </div>
+                        <div class="privacy-link mb-1">
+                            <i class="fas fa-file-contract me-2"></i>
+                            <a href="{{ url_for('terms') }}" class="privacy-link-text">
+                                {{ get_text('terms_service', lang) }}
+                            </a>
+                        </div>
+                        <div class="disclaimer-text">
+                            <small class="text-muted">
+                                {{ get_text('not_affiliated', lang) }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="footer-text">
+                        <div class="mb-1">
+                            <i class="fas fa-envelope me-1"></i>
+                            <a href="mailto:vlabelservice@gmail.com" class="text-decoration-none" style="color: #6c757d;">vlabelservice@gmail.com</a>
+                        </div>
+                        <div>
+                            <i class="fas fa-copyright me-1"></i>
+                            VLabel 2025
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

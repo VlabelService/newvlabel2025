@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="rWB1S7ATFodMMQxOUxgANBf_lDGfgyoUe6RT7crG_yg">
+    <meta name="verify-v1" content="rWB1S7ATFodMMQxOUxgANBf_lDGfgyoUe6RT7crG_yg">
+    <meta name="msvalidate.01" content="rWB1S7ATFodMMQxOUxgANBf_lDGfgyoUe6RT7crG_yg">
+    <title>VLabel - {{ get_text('main_title', lang) }}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="alternate icon" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.svg') }}">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20250727_headerfix">
+
+</head>
+<body>
+
+
+    {% block content %}{% endblock %}
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Translations for JavaScript -->
+    <script>
+        window.translations = {
+            verify_before_email: '{{ get_text("verify_before_email", lang) }}',
+            no_labels_found_period: '{{ get_text("no_labels_found_period", lang) }}',
+            found_labels_ready: '{{ get_text("found_labels_ready", lang) }}',
+            error_verifying_labels: '{{ get_text("error_verifying_labels", lang) }}',
+            connection_error_retry: '{{ get_text("connection_error_retry", lang) }}',
+            download_completed: '{{ get_text("download_completed", lang) }}',
+            no_labels_found_display: '{{ get_text("no_labels_found_display", lang) }}',
+            download_single: '{{ get_text("download_single", lang) }}',
+            verify_credentials: '{{ get_text("verify_credentials", lang) }}',
+            credentials_verified: '{{ get_text("credentials_verified", lang) }}',
+            credentials_verified_success: '{{ get_text("credentials_verified_success", lang) }}',
+            enter_credentials_verify: '{{ get_text("enter_credentials_verify", lang) }}',
+            invalid_credentials: '{{ get_text("invalid_credentials", lang) }}',
+            connection_error: '{{ get_text("connection_error", lang) }}',
+            searching_labels: '{{ get_text("searching_labels", lang) }}',
+            processing_images: '{{ get_text("processing_images", lang) }}',
+            preparing_download: '{{ get_text("preparing_download", lang) }}',
+            almost_ready: '{{ get_text("almost_ready", lang) }}',
+            label_ready: '{{ get_text("label_ready", lang) }}'
+        };
+    </script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

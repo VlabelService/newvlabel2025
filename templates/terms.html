@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ url_for('index') }}">
+                    <i class="fas fa-home me-1"></i>
+                    Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11 col-xl-10">
+                <!-- Terms of Service Card -->
+                <div class="main-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="card-title mb-0">
+                                <i class="fas fa-file-contract me-2"></i>
+                                {% if lang == 'it' %}Termini di Servizio
+                                {% elif lang == 'en' %}Terms of Service
+                                {% elif lang == 'fr' %}Conditions d'Utilisation
+                                {% else %}Términos de Servicio{% endif %}
+                            </h1>
+                            <p class="card-subtitle mb-0">
+                                {% if lang == 'it' %}Condizioni per l'utilizzo del servizio
+                                {% elif lang == 'en' %}Service usage conditions
+                                {% elif lang == 'fr' %}Conditions d'utilisation du service
+                                {% else %}Condiciones de uso del servicio{% endif %}
+                            </p>
+                        </div>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            {% if lang == 'it' %}Dashboard
+                            {% elif lang == 'en' %}Dashboard
+                            {% elif lang == 'fr' %}Tableau de bord
+                            {% else %}Panel{% endif %}
+                        </a>
+                    </div>
+                    
+                    <div class="card-body">
+                    <div class="mb-4">
+                        <small class="text-muted">
+                            {% if lang == 'it' %}Ultimo aggiornamento: 27 Gennaio 2025
+                            {% elif lang == 'en' %}Last updated: January 27, 2025
+                            {% elif lang == 'fr' %}Dernière mise à jour: 27 janvier 2025
+                            {% else %}Última actualización: 27 de enero de 2025{% endif %}
+                        </small>
+                    </div>
+
+                    <h5><i class="fas fa-info-circle me-2"></i>
+                        {% if lang == 'it' %}1. Accettazione dei Termini
+                        {% elif lang == 'en' %}1. Terms Acceptance
+                        {% elif lang == 'fr' %}1. Acceptation des Conditions
+                        {% else %}1. Aceptación de Términos{% endif %}
+                    </h5>
+                    <p>
+                        {% if lang == 'it' %}Utilizzando VLabel, accetti questi termini di uso. Se non accetti questi termini, non utilizzare il servizio.
+                        {% elif lang == 'en' %}By using VLabel, you accept these terms of use. If you don't accept these terms, don't use the service.
+                        {% elif lang == 'fr' %}En utilisant VLabel, vous acceptez ces conditions d'utilisation. Si vous n'acceptez pas ces conditions, n'utilisez pas le service.
+                        {% else %}Al usar VLabel, aceptas estos términos de uso. Si no aceptas estos términos, no uses el servicio.{% endif %}
+                    </p>
+
+                    <h5><i class="fas fa-cog me-2"></i>
+                        {% if lang == 'it' %}2. Descrizione del Servizio
+                        {% elif lang == 'en' %}2. Service Description
+                        {% elif lang == 'fr' %}2. Description du Service
+                        {% else %}2. Descripción del Servicio{% endif %}
+                    </h5>
+                    <p>
+                        {% if lang == 'it' %}VLabel è un servizio web che consente di scaricare e formattare etichette di spedizione Vinted dal proprio account Gmail utilizzando password temporanee per app.
+                        {% elif lang == 'en' %}VLabel is a web service that allows downloading and formatting Vinted shipping labels from your Gmail account using temporary app passwords.
+                        {% elif lang == 'fr' %}VLabel est un service web qui permet de télécharger et formater les étiquettes d'expédition Vinted depuis votre compte Gmail en utilisant des mots de passe d'application temporaires.
+                        {% else %}VLabel es un servicio web que permite descargar y formatear etiquetas de envío de Vinted desde tu cuenta de Gmail usando contraseñas de aplicación temporales.{% endif %}
+                    </p>
+
+                    <h5><i class="fas fa-shield-alt me-2"></i>
+                        {% if lang == 'it' %}3. Privacy e Sicurezza
+                        {% elif lang == 'en' %}3. Privacy and Security
+                        {% elif lang == 'fr' %}3. Confidentialité et Sécurité
+                        {% else %}3. Privacidad y Seguridad{% endif %}
+                    </h5>
+                    <ul>
+                        <li>
+                            {% if lang == 'it' %}Il servizio accede solo alle email contenenti etichette Vinted
+                            {% elif lang == 'en' %}The service only accesses emails containing Vinted labels
+                            {% elif lang == 'fr' %}Le service accède seulement aux emails contenant des étiquettes Vinted
+                            {% else %}El servicio solo accede a emails que contienen etiquetas de Vinted{% endif %}
+                        </li>
+                        <li>
+                            {% if lang == 'it' %}Non viene mai richiesta la password principale di Google
+                            {% elif lang == 'en' %}Your main Google password is never requested
+                            {% elif lang == 'fr' %}Votre mot de passe Google principal n'est jamais demandé
+                            {% else %}Nunca se solicita tu contraseña principal de Google{% endif %}
+                        </li>
+                        <li>
+                            {% if lang == 'it' %}Viene utilizzata solo una Password per App temporanea di Google
+                            {% elif lang == 'en' %}Only a temporary Google App Password is used
+                            {% elif lang == 'fr' %}Seul un mot de passe d'application Google temporaire est utilisé
+                            {% else %}Solo se usa una Contraseña de Aplicación temporal de Google{% endif %}
+                        </li>
+                        <li>
+                            {% if lang == 'it' %}Nessuna email o dato personale viene memorizzato sui nostri server
+                            {% elif lang == 'en' %}No emails or personal data are stored on our servers
+                            {% elif lang == 'fr' %}Aucun email ou donnée personnelle n'est stocké sur nos serveurs
+                            {% else %}Ningún email o dato personal se almacena en nuestros servidores{% endif %}
+                        </li>
+                        <li>
+                            {% if lang == 'it' %}Tutti i file temporanei vengono eliminati dopo il download
+                            {% elif lang == 'en' %}All temporary files are deleted after download
+                            {% elif lang == 'fr' %}Tous les fichiers temporaires sont supprimés après téléchargement
+                            {% else %}Todos los archivos temporales se eliminan después de la descarga{% endif %}
+                        </li>
+                    </ul>
+
+                    <h5><i class="fas fa-user-check me-2"></i>4. Responsabilità dell'Utente</h5>
+                    <ul>
+                        <li>Utilizzare il servizio solo per le proprie etichette Vinted</li>
+                        <li>Mantenere sicure le proprie credenziali Gmail</li>
+                        <li>Revocare la Password per App quando non più necessaria</li>
+                        <li>Utilizzare il servizio in conformità alle leggi applicabili</li>
+                    </ul>
+
+                    <h5><i class="fas fa-exclamation-triangle me-2"></i>5. Limitazioni di Responsabilità</h5>
+                    <ul>
+                        <li>Il servizio è fornito "così com'è" senza garanzie</li>
+                        <li>Non siamo responsabili per eventuali danni derivanti dall'uso del servizio</li>
+                        <li>Non garantiamo la disponibilità continua del servizio</li>
+                    </ul>
+
+                    <h5><i class="fas fa-ban me-2"></i>6. Disclaimer</h5>
+                    <p><strong>VLabel 2025</strong> non è affiliato, approvato, sponsorizzato né supportato da Vinted. Tutti i marchi, loghi e nomi appartengono ai rispettivi proprietari.</p>
+
+                    <h5><i class="fas fa-edit me-2"></i>7. Modifiche ai Termini</h5>
+                    <p>Ci riserviamo il diritto di modificare questi termini in qualsiasi momento. Le modifiche saranno effettive immediatamente dopo la pubblicazione.</p>
+
+                    <h5><i class="fas fa-envelope me-2"></i>
+                        {% if lang == 'it' %}8. Contatti
+                        {% elif lang == 'en' %}8. Contact
+                        {% elif lang == 'fr' %}8. Contact
+                        {% else %}8. Contacto{% endif %}
+                    </h5>
+                    <p>
+                        {% if lang == 'it' %}Per supporto tecnico o domande sui termini di servizio:
+                        {% elif lang == 'en' %}For technical support or questions about terms of service:
+                        {% elif lang == 'fr' %}Pour le support technique ou des questions sur les conditions d'utilisation:
+                        {% else %}Para soporte técnico o preguntas sobre los términos de servicio:{% endif %}
+                    </p>
+                    <div class="alert alert-light border">
+                        <p class="mb-0">
+                            <strong>Email:</strong> 
+                            <a href="mailto:vlabelservice@gmail.com" class="text-primary">vlabelservice@gmail.com</a>
+                        </p>
+                    </div>
+                    <p>Per domande su questi termini, contattaci tramite i canali disponibili sul sito.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
